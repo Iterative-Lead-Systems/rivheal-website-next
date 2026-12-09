@@ -26,15 +26,21 @@ jobs:
 
       - name: Set preview environment
         if: github.event_name == 'pull_request'
-        run: echo "NEXT_PUBLIC_API_URL=${{ vars.STAGING_API_URL }}" >> $GITHUB_ENV
+        run: |
+          echo "NEXT_PUBLIC_API_URL=${{ vars.STAGING_API_URL }}" >> $GITHUB_ENV
+          echo "NEXT_PUBLIC_GA_ID=${{ vars.NEXT_PUBLIC_GA_ID }}" >> $GITHUB_ENV
 
       - name: Set staging environment
         if: github.ref == 'refs/heads/develop'
-        run: echo "NEXT_PUBLIC_API_URL=${{ vars.STAGING_API_URL }}" >> $GITHUB_ENV
+        run: |
+          echo "NEXT_PUBLIC_API_URL=${{ vars.STAGING_API_URL }}" >> $GITHUB_ENV
+          echo "NEXT_PUBLIC_GA_ID=${{ vars.NEXT_PUBLIC_GA_ID }}" >> $GITHUB_ENV
 
       - name: Set production environment
         if: github.ref == 'refs/heads/main'
-        run: echo "NEXT_PUBLIC_API_URL=${{ vars.PROD_API_URL }}" >> $GITHUB_ENV
+        run: |
+          echo "NEXT_PUBLIC_API_URL=${{ vars.PROD_API_URL }}" >> $GITHUB_ENV
+          echo "NEXT_PUBLIC_GA_ID=${{ vars.NEXT_PUBLIC_GA_ID }}" >> $GITHUB_ENV
 
       - name: TypeScript check
         run: npx tsc --noEmit
