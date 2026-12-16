@@ -9,6 +9,7 @@ const navLinks = [
   { label: "Solutions", href: "/#modules" },
   { label: "Features", href: "/#features" },
   { label: "Impact", href: "/#impact" },
+  { label: "FAQ", href: "/faq" },
   { label: "Contact", href: "/contact" },
 ];
 

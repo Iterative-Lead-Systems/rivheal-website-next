@@ -6,6 +6,8 @@ export default {
     "./app/**/*.{ts,tsx}",
     "./components/**/*.{ts,tsx}",
     "./pages/**/*.{ts,tsx}",
+    "./domain/**/*.{ts,tsx}",
+    "./data/**/*.{ts,tsx}",
   ],
   prefix: "",
   theme: {
