@@ -13,11 +13,11 @@ const footerLinks = [
 
 export default function Footer() {
   return (
-    <footer className="bg-muted/30 border-t border-border pt-14 pb-8 px-4">
+    <footer className="bg-muted/30 border-t border-border pt-12 md:pt-14 pb-8">
       <div className="container mx-auto">
-        <div className="grid md:grid-cols-3 gap-10 mb-10">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-10 mb-10">
           {/* Brand column */}
-          <div className="space-y-4">
+          <div className="space-y-4 sm:col-span-2 lg:col-span-1">
             <Link href="/" className="inline-block">
               <Image
                 src="/rivheal.png"
@@ -85,7 +85,9 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
-          <p>&copy; 2026 RivHeal. All rights reserved.</p>
+          <p className="text-center md:text-left">
+            &copy; 2026 RivHeal. All rights reserved.
+          </p>
           <div className="flex items-center gap-1.5">
             <Shield className="w-4 h-4 text-primary" />
             <span>NDPR Compliant · Lagos, Nigeria</span>

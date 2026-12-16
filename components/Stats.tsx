@@ -11,23 +11,23 @@ const stats = [
 
 export default function Stats() {
   return (
-    <section id="impact" className="py-20 px-4">
+    <section id="impact" className="py-14 md:py-20 lg:py-24 scroll-mt-16">
       <div className="container mx-auto">
         <motion.div
-          className="text-center mb-16"
+          className="text-center mb-10 md:mb-14 lg:mb-16"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl 3xl:text-5xl font-display font-bold text-foreground mb-4">
             Our 5-Year Vision
           </h2>
-          <p className="text-muted-foreground text-lg max-w-xl mx-auto">
+          <p className="text-muted-foreground text-base sm:text-lg max-w-xl mx-auto">
             Aligned with SDG 3: Good Health &amp; Well-being
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10 sm:gap-8">
           {stats.map((stat, index) => (
             <motion.div
               key={stat.label}
@@ -37,10 +37,12 @@ export default function Stats() {
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
             >
-              <div className="text-4xl md:text-5xl font-display font-bold text-gradient-primary mb-2">
+              <div className="text-3xl sm:text-4xl md:text-5xl 3xl:text-6xl font-display font-bold text-gradient-primary mb-2">
                 {stat.value}
               </div>
-              <p className="text-muted-foreground">{stat.label}</p>
+              <p className="text-sm sm:text-base text-muted-foreground">
+                {stat.label}
+              </p>
             </motion.div>
           ))}
         </div>
