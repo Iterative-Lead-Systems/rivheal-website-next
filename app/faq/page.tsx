@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import ContactSupportModal from "@/components/ContactSupportModal";
 import FaqContent from "@/domain/faq-content/FaqContent";
 import { faqs } from "@/data/faq";
 
@@ -34,6 +35,7 @@ export default function FaqPage() {
       <Header />
       <FaqContent />
       <Footer />
+      <ContactSupportModal />
     </div>
   );
 }

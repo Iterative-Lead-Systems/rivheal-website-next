@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
 import {
   ArrowLeft,
   ArrowRight,
@@ -26,6 +25,7 @@ import {
   type FaqAudience,
   type FaqIcon,
 } from "@/data/faq";
+import { useContactModal } from "@/stores/contactModalStore";
 
 const icons: Record<FaqIcon, LucideIcon> = {
   Building2,
@@ -46,12 +46,10 @@ export default function FaqContent() {
   const [audience, setAudience] = useState<"all" | FaqAudience>("all");
   const [category, setCategory] = useState<string | null>(null);
   const [search, setSearch] = useState("");
-  const [openIds, setOpenIds] = useState<Set<string>>(
-    () =>
-      new Set(["what-is-rivheal", "patient-live-queue", "homecare-services-offered"]),
-  );
+  const [openIds, setOpenIds] = useState<Set<string>>(() => new Set());
 
   const [urlReady, setUrlReady] = useState(false);
+  const openContactModal = useContactModal((s) => s.openModal);
 
   // Restore filters from the URL (?filter=patients&category=patient-guide)
   useEffect(() => {
@@ -94,7 +92,8 @@ export default function FaqContent() {
       faqs.filter((faq) => {
         if (category && faq.category !== category) return false;
         if (!category && audience !== "all") {
-          if (categoryById.get(faq.category)?.audience !== audience) return false;
+          if (categoryById.get(faq.category)?.audience !== audience)
+            return false;
         }
         if (query) {
           return (
@@ -239,7 +238,9 @@ export default function FaqContent() {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {visibleCategories.map((cat) => {
                   const Icon = icons[cat.icon];
-                  const count = faqs.filter((f) => f.category === cat.id).length;
+                  const count = faqs.filter(
+                    (f) => f.category === cat.id,
+                  ).length;
                   return (
                     <button
                       key={cat.id}
@@ -354,14 +355,16 @@ export default function FaqContent() {
                       </h3>
                     </div>
                     <ChevronDown
-                      className={`w-5 h-5 text-muted-foreground mt-1 sm:mt-0 shrink-0 transition-transform duration-200 ${
+                      className={`w-5 h-5 text-muted-foreground mt-1 sm:mt-0 shrink-0 transition-transform duration-300 ease-out ${
                         isOpen ? "rotate-180" : ""
                       }`}
                     />
                   </button>
                   <div
-                    className={`grid transition-[grid-template-rows] duration-200 ease-out ${
-                      isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                    className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none ${
+                      isOpen
+                        ? "grid-rows-[1fr] opacity-100"
+                        : "grid-rows-[0fr] opacity-0"
                     }`}
                   >
                     <div className="overflow-hidden">
@@ -406,22 +409,15 @@ export default function FaqContent() {
             <p className="text-sm text-muted-foreground mt-1 max-w-xl">
               Hospital staff should reach out to their hospital administrator
               first. Patients or hospital leaders looking for direct assistance
-              can contact our support team at{" "}
-              <a
-                href="mailto:info@rivheal.com"
-                className="text-primary font-medium underline"
-              >
-                info@rivheal.com
-              </a>
-              .
+              can contact our support team.
             </p>
           </div>
-          <Link
-            href="/contact"
+          <button
+            onClick={openContactModal}
             className="shrink-0 px-5 py-2.5 bg-gradient-primary text-primary-foreground text-sm font-semibold rounded-xl shadow-soft hover:opacity-90 transition-opacity"
           >
             Contact Support
-          </Link>
+          </button>
         </section>
       </main>
     </>
