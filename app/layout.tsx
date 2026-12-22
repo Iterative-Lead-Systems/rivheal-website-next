@@ -10,47 +10,42 @@ const inter = Inter({
   variable: "--font-inter",
   display: "swap",
 });
-
 const outfit = Outfit({
   subsets: ["latin"],
   variable: "--font-outfit",
   display: "swap",
 });
 
+const SITE_URL = "https://rivheal.com";
+const TITLE = "RivHeal | Connected Healthcare Experience";
+const DESCRIPTION =
+  "RivHeal connects Nigeria’s healthcare ecosystem through digital medical records, hospital operations, appointment booking, telemedicine, and emergency care coordination, supporting healthcare providers and patients in one connected experience.";
+const OG_DESCRIPTION =
+  "Connecting healthcare providers and patients through digital medical records, healthcare operations, appointments, and emergency care, all within a single connected healthcare ecosystem.";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://rivheal.com"),
-  title: {
-    default: "RivHeal | Healthcare Technology and Infrastructure",
-    template: "%s | RivHeal",
-  },
-  description:
-    "Discover RivHeal, a healthcare technology platform building connected experiences for healthcare providers and patients.",
+  metadataBase: new URL(SITE_URL),
+  title: { default: TITLE, template: "%s | RivHeal" },
+  description: DESCRIPTION,
+  // "./" resolves to each page's own path
+  alternates: { canonical: "./" },
   authors: [{ name: "RivHeal" }],
   creator: "RivHeal",
   openGraph: {
     type: "website",
     locale: "en_NG",
-    url: "https://rivheal.com/",
     siteName: "RivHeal",
-    title: "RivHeal | Healthcare Technology and Infrastructure",
-    description:
-      "Explore RivHeal's approach to connected healthcare technology, patient management, and healthcare infrastructure.",
-    images: [
-      {
-        url: "/rivheal.png",
-        width: 1200,
-        height: 630,
-        alt: "RivHeal Healthcare Platform",
-      },
-    ],
+    url: "./",
+    title: TITLE,
+    description: OG_DESCRIPTION,
+    images: [{ url: "/rivheal.png", alt: "RivHeal Healthcare Platform" }],
   },
+  // Title and description are taken from openGraph
   twitter: {
     card: "summary_large_image",
-    title: "RivHeal | Healthcare Technology and Infrastructure",
-    description:
-      "Discover RivHeal, a healthcare technology platform building connected experiences for healthcare providers and patients.",
-    images: ["/rivheal.png"],
+    site: "@rivheal",
     creator: "@rivheal",
+    images: ["/rivheal.png"],
   },
   robots: {
     index: true,
@@ -75,17 +70,14 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "RivHeal",
-  description:
-    "Healthcare management software for hospitals and clinics in Nigeria.",
-  url: "https://rivheal.com",
-  logo: "https://rivheal.com/rivheal.png",
-  areaServed: {
-    "@type": "Country",
-    name: "Nigeria",
-  },
+  description: DESCRIPTION,
+  url: SITE_URL,
+  logo: `${SITE_URL}/rivheal.png`,
+  areaServed: { "@type": "Country", name: "Nigeria" },
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "customer support",
+    email: "info@rivheal.com",
     availableLanguage: ["English", "Yoruba", "Hausa", "Igbo"],
   },
 };
@@ -94,9 +86,7 @@ const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -105,7 +95,6 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-
       <body
         className={`${inter.variable} ${outfit.variable} font-sans antialiased`}
       >
@@ -118,7 +107,6 @@ export default function RootLayout({
           {children}
           <Toaster richColors position="top-right" />
         </ThemeProvider>
-
         {gaId && <GoogleAnalytics gaId={gaId} />}
       </body>
     </html>
