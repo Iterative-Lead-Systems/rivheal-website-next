@@ -60,12 +60,12 @@ function SolutionImage({
   accent: string;
 }) {
   return (
-    <div className="relative w-full h-48 rounded-xl overflow-hidden mb-5 bg-muted">
+    <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden mb-5 bg-muted">
       <Image
         src={src}
         alt={alt}
         fill
-        sizes="(max-width: 768px) 100vw, 25vw"
+        sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"
         className="object-cover"
         // Shows a styled placeholder while the real image loads or if it's missing
         onError={(e) => {
@@ -85,24 +85,30 @@ function SolutionImage({
 
 export default function Modules() {
   return (
-    <section id="modules" className="py-20 px-4">
+    <section id="modules" className="py-14 md:py-20 lg:py-24 scroll-mt-16">
       <div className="container mx-auto">
         <motion.div
-          className="text-center mb-16"
+          className="text-center mb-10 md:mb-14 lg:mb-16"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl 3xl:text-5xl font-display font-bold text-foreground mb-4">
             Our Solutions
           </h2>
+<<<<<<< HEAD
           <p className="text-muted-foreground text-lg max-w-xl mx-auto">
             Healthcare infrastructure for patients, hospitals, and emergency
             services, in one connected platform.
+=======
+          <p className="text-muted-foreground text-base sm:text-lg max-w-xl mx-auto">
+            A complete ecosystem connecting patients with the care they need.
+            For patients, hospitals, and emergency services.
+>>>>>>> 07be17f5fdc92c6b78e923e4ed896bbad17891af
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-5 lg:gap-6">
           {modules.map((module, index) => {
             const cardContent = (
               <>
@@ -111,8 +117,8 @@ export default function Modules() {
                   alt={module.alt}
                   accent={module.accent}
                 />
-                <div className="flex items-start justify-between gap-2 mb-2">
-                  <h3 className="text-xl font-display font-semibold text-foreground flex-1">
+                <div className="flex flex-col items-start gap-2 mb-2">
+                  <h3 className="text-lg sm:text-xl font-display font-semibold text-foreground">
                     {module.title}
                   </h3>
                   {module.badge && (
@@ -134,7 +140,7 @@ export default function Modules() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className={`bg-gradient-card border rounded-2xl p-6 shadow-soft transition-all group ${
+                className={`h-full bg-gradient-card border rounded-2xl p-5 sm:p-6 shadow-soft transition-all group ${
                   module.isClickable
                     ? "border-primary/10 hover:border-primary/30 hover:shadow-elevated cursor-pointer"
                     : "border-primary/10 opacity-60 cursor-not-allowed"
