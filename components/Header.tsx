@@ -65,8 +65,14 @@ export default function Header() {
   const openContactModal = useContactModal((s) => s.openModal);
 
   return (
+<<<<<<< HEAD
+    <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50">
+      <nav aria-label="Primary" className="contents">
+      <div className="container mx-auto px-4 h-16 flex items-center justify-between">
+=======
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50">
       <div className="container mx-auto h-16 flex items-center justify-between gap-4">
+>>>>>>> 07be17f5fdc92c6b78e923e4ed896bbad17891af
         {/* Logo */}
         <div className="flex items-center gap-2 shrink-0">
           <Link href="/" className="flex items-center gap-2 shrink-0">
@@ -131,8 +137,13 @@ export default function Header() {
         <button
           className="lg:hidden p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
           onClick={() => setMobileOpen(!mobileOpen)}
+<<<<<<< HEAD
+          aria-expanded={mobileOpen}
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+=======
           aria-label="Toggle menu"
           aria-expanded={mobileOpen}
+>>>>>>> 07be17f5fdc92c6b78e923e4ed896bbad17891af
         >
           {mobileOpen ? (
             <X className="w-5 h-5" />
@@ -182,6 +193,7 @@ export default function Header() {
           </div>
         </div>
       )}
-    </nav>
+      </nav>
+    </header>
   );
 }

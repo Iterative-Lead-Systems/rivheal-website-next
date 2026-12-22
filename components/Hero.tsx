@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 export default function Hero() {
   return (
     <section className="pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-40 lg:pb-28 3xl:pt-48 3xl:pb-32 relative overflow-hidden">
@@ -15,6 +17,23 @@ export default function Hero() {
         </div>
 
         {/* Heading */}
+<<<<<<< HEAD
+        <h1 className="text-4xl md:text-6xl lg:text-7xl font-display font-bold text-foreground mb-6 leading-tight animate-fade-in-up">
+          Building a More Connected
+          <span className="block text-gradient-primary">Healthcare Experience</span>
+        </h1>
+
+        {/* Subtitle */}
+        <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 animate-fade-in-up">
+          RivHeal is a healthcare technology platform for Nigeria. It connects providers and patients through digital medical records, hospital operations, appointment booking, telemedicine, and emergency care.
+        </p>
+
+        {/* CTA Buttons */}
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in-up">
+          <Link
+            href="/request-demo"
+            className="px-8 py-4 rounded-xl text-base font-semibold bg-gradient-primary text-primary-foreground hover:opacity-90 transition-opacity shadow-elevated"
+=======
         <h1 className="text-[2rem] leading-[1.15] sm:text-5xl md:text-6xl lg:text-7xl 3xl:text-8xl sm:leading-tight font-display font-bold text-foreground mb-5 sm:mb-6 text-balance max-w-5xl 3xl:max-w-6xl mx-auto animate-fade-in-up">
           Healthcare That Respects Your Time
           <span className="block text-gradient-primary">
@@ -34,9 +53,10 @@ export default function Hero() {
           <a
             href="#modules"
             className="text-center px-8 py-3.5 sm:py-4 rounded-xl text-base font-semibold bg-gradient-primary text-primary-foreground hover:opacity-90 transition-opacity shadow-elevated"
+>>>>>>> 07be17f5fdc92c6b78e923e4ed896bbad17891af
           >
             Get Started
-          </a>
+          </Link>
           <a
             href="#modules"
             className="text-center px-8 py-3.5 sm:py-4 rounded-xl text-base font-semibold border-2 border-primary text-primary hover:bg-primary/5 transition-colors"

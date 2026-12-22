@@ -21,8 +21,12 @@ const features = [
   {
     icon: FileText,
     title: "Portable Medical Records",
+<<<<<<< HEAD
+    description: "A patient portal for lab results, prescriptions, and medical history from any hospital or clinic in Nigeria.",
+=======
     description:
       "Access lab results, prescriptions, and medical history from any hospital or clinic in Nigeria.",
+>>>>>>> 07be17f5fdc92c6b78e923e4ed896bbad17891af
     accent: "secondary",
   },
   {
@@ -51,9 +55,15 @@ export default function Features() {
             Built for Nigerian
             <span className="block text-secondary">Patients</span>
           </h2>
+<<<<<<< HEAD
+          <p className="text-muted-foreground text-lg max-w-xl mx-auto">
+            Digital healthcare solutions for booking, records, and guidance
+            before a visit. Smarter. Faster. Simpler.
+=======
           <p className="text-muted-foreground text-base sm:text-lg max-w-xl mx-auto">
             Features designed around real healthcare challenges. Smarter.
             Faster. Simpler.
+>>>>>>> 07be17f5fdc92c6b78e923e4ed896bbad17891af
           </p>
         </motion.div>
 

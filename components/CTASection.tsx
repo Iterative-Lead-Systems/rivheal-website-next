@@ -18,9 +18,14 @@ export default function CTASection() {
             <h2 className="text-2xl sm:text-3xl md:text-4xl 3xl:text-5xl font-display font-bold text-primary-foreground mb-4">
               Transform Healthcare Today
             </h2>
+<<<<<<< HEAD
+            <p className="text-primary-foreground/80 text-lg mb-8 max-w-xl mx-auto">
+              See how RivHeal can support your hospital, clinic, or care team.
+=======
             <p className="text-primary-foreground/80 text-base sm:text-lg mb-8 max-w-xl mx-auto text-pretty">
               Join thousands of patients and healthcare providers already using
               RivHeal to deliver better care.
+>>>>>>> 07be17f5fdc92c6b78e923e4ed896bbad17891af
             </p>
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 max-w-sm sm:max-w-none mx-auto">
               <Link

@@ -1,8 +1,18 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { Outfit, Inter } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { Toaster } from "sonner";
+import {
+  HOME_DESCRIPTION,
+  HOME_OG_DESCRIPTION,
+  HOME_TITLE,
+  OG_IMAGE,
+  SITE_NAME,
+  SITE_URL,
+  googleAnalyticsId,
+  organizationJsonLd,
+} from "@/lib/seo";
 import "./globals.css";
 
 const inter = Inter({
@@ -10,47 +20,44 @@ const inter = Inter({
   variable: "--font-inter",
   display: "swap",
 });
-
 const outfit = Outfit({
   subsets: ["latin"],
   variable: "--font-outfit",
   display: "swap",
 });
 
+const googleSiteVerification =
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#1a6b64",
+};
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://rivheal.com"),
-  title: {
-    default: "RivHeal | Healthcare Technology and Infrastructure",
-    template: "%s | RivHeal",
-  },
-  description:
-    "Discover RivHeal, a healthcare technology platform building connected experiences for healthcare providers and patients.",
-  authors: [{ name: "RivHeal" }],
-  creator: "RivHeal",
+  metadataBase: new URL(SITE_URL),
+  title: { default: HOME_TITLE, template: "%s | RivHeal" },
+  description: HOME_DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME }],
+  creator: SITE_NAME,
+  // Relative canonical resolves to each page's own HTTPS URL.
+  alternates: { canonical: "./" },
   openGraph: {
     type: "website",
     locale: "en_NG",
-    url: "https://rivheal.com/",
-    siteName: "RivHeal",
-    title: "RivHeal | Healthcare Technology and Infrastructure",
-    description:
-      "Explore RivHeal's approach to connected healthcare technology, patient management, and healthcare infrastructure.",
-    images: [
-      {
-        url: "/rivheal.png",
-        width: 1200,
-        height: 630,
-        alt: "RivHeal Healthcare Platform",
-      },
-    ],
+    siteName: SITE_NAME,
+    url: SITE_URL,
+    title: HOME_TITLE,
+    description: HOME_OG_DESCRIPTION,
+    images: [{ ...OG_IMAGE }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "RivHeal | Healthcare Technology and Infrastructure",
-    description:
-      "Discover RivHeal, a healthcare technology platform building connected experiences for healthcare providers and patients.",
-    images: ["/rivheal.png"],
-    creator: "@rivheal",
+    title: HOME_TITLE,
+    description: HOME_OG_DESCRIPTION,
+    images: [OG_IMAGE.url],
   },
   robots: {
     index: true,
@@ -63,52 +70,34 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+  ...(googleSiteVerification
+    ? { verification: { google: googleSiteVerification } }
+    : {}),
   icons: {
     icon: "/rivheal.png",
     shortcut: "/rivheal.png",
     apple: "/rivheal.png",
   },
   manifest: "/site.webmanifest",
+  category: "health",
 };
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "RivHeal",
-  description:
-    "Healthcare management software for hospitals and clinics in Nigeria.",
-  url: "https://rivheal.com",
-  logo: "https://rivheal.com/rivheal.png",
-  areaServed: {
-    "@type": "Country",
-    name: "Nigeria",
-  },
-  contactPoint: {
-    "@type": "ContactPoint",
-    contactType: "customer support",
-    availableLanguage: ["English", "Yoruba", "Hausa", "Igbo"],
-  },
-};
-
-const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
+  const gaId = googleAnalyticsId();
+
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-      </head>
-
       <body
         className={`${inter.variable} ${outfit.variable} font-sans antialiased`}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationJsonLd()),
+          }}
+        />
         <ThemeProvider
           attribute="class"
           defaultTheme="light"
@@ -118,8 +107,7 @@ export default function RootLayout({
           {children}
           <Toaster richColors position="top-right" />
         </ThemeProvider>
-
-        {gaId && <GoogleAnalytics gaId={gaId} />}
+        {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
       </body>
     </html>
   );

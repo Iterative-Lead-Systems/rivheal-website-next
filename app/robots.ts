@@ -1,13 +1,14 @@
-// app/robots.ts
 import type { MetadataRoute } from "next";
+import { PRIVATE_PATHS, SITE_URL } from "@/lib/seo";
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/api/", "/login", "/dashboard"], // add your private routes
+      disallow: PRIVATE_PATHS,
     },
-    sitemap: "https://rivheal.com/sitemap.xml",
+    sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
   };
 }

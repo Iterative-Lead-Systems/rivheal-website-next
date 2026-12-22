@@ -1,7 +1,7 @@
 {
-  "name": "RivHeal — Nigerian Healthcare Platform",
+  "name": "RivHeal",
   "short_name": "RivHeal",
-  "description": "Smart appointments, live queue tracking, digital records, telemedicine & emergency network for Nigeria.",
+  "description": "Connected healthcare technology for providers and patients in Nigeria.",
   "icons": [
     {
       "src": "/rivheal.png",
@@ -9,8 +9,8 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#2196f3",
-  "background_color": "#2196f3",
+  "theme_color": "#1a6b64",
+  "background_color": "#f4fbf9",
   "display": "browser",
   "scope": "/",
   "start_url": "/"

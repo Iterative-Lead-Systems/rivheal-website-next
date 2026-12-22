@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import type { Metadata } from "next";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -9,13 +8,6 @@ import { toast } from "sonner";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Mail, MapPin, Phone, Send } from "lucide-react";
-
-export const metadata: Metadata = {
-  title: { absolute: "Contact RivHeal | Get in Touch" },
-  description:
-    "Contact RivHeal to learn more about our healthcare technology, discuss your needs, or reach our team.",
-  alternates: { canonical: "/contact" },
-};
 
 const schema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
