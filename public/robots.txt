@@ -1,4 +1,9 @@
-User-agent: *
+User-Agent: *
 Allow: /
 Disallow: /api/
+Disallow: /login
+Disallow: /dashboard
+Disallow: /admin
+
+Host: https://rivheal.com
 Sitemap: https://rivheal.com/sitemap.xml

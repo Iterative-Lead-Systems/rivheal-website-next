@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 export default function Hero() {
   return (
     <section className="pt-32 pb-20 px-4 relative overflow-hidden">
@@ -16,23 +18,23 @@ export default function Hero() {
 
         {/* Heading */}
         <h1 className="text-4xl md:text-6xl lg:text-7xl font-display font-bold text-foreground mb-6 leading-tight animate-fade-in-up">
-          Healthcare That Respects Your Time
-          <span className="block text-gradient-primary">Book. Track. Heal.</span>
+          Building a More Connected
+          <span className="block text-gradient-primary">Healthcare Experience</span>
         </h1>
 
         {/* Subtitle */}
         <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 animate-fade-in-up">
-          Book appointments in seconds. See real-time wait times. Access your medical records from any hospital. Stop wasting time in waiting rooms. Experience smarter healthcare today.
+          RivHeal is a healthcare technology platform for Nigeria. It connects providers and patients through digital medical records, hospital operations, appointment booking, telemedicine, and emergency care.
         </p>
 
         {/* CTA Buttons */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in-up">
-          <a
-            href="#modules"
+          <Link
+            href="/request-demo"
             className="px-8 py-4 rounded-xl text-base font-semibold bg-gradient-primary text-primary-foreground hover:opacity-90 transition-opacity shadow-elevated"
           >
             Get Started
-          </a>
+          </Link>
           <a
             href="#modules"
             className="px-8 py-4 rounded-xl text-base font-semibold border-2 border-primary text-primary hover:bg-primary/5 transition-colors"

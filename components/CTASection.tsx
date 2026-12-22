@@ -19,7 +19,7 @@ export default function CTASection() {
               Transform Healthcare Today
             </h2>
             <p className="text-primary-foreground/80 text-lg mb-8 max-w-xl mx-auto">
-              Join thousands of patients and healthcare providers already using RivHeal to deliver better care.
+              See how RivHeal can support your hospital, clinic, or care team.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link

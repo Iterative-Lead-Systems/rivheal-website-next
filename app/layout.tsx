@@ -1,8 +1,18 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { Outfit, Inter } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { Toaster } from "sonner";
+import {
+  HOME_DESCRIPTION,
+  HOME_OG_DESCRIPTION,
+  HOME_TITLE,
+  OG_IMAGE,
+  SITE_NAME,
+  SITE_URL,
+  googleAnalyticsId,
+  organizationJsonLd,
+} from "@/lib/seo";
 import "./globals.css";
 
 const inter = Inter({
@@ -16,36 +26,38 @@ const outfit = Outfit({
   display: "swap",
 });
 
-const SITE_URL = "https://rivheal.com";
-const TITLE = "RivHeal | Connected Healthcare Experience";
-const DESCRIPTION =
-  "RivHeal connects Nigeria’s healthcare ecosystem through digital medical records, hospital operations, appointment booking, telemedicine, and emergency care coordination, supporting healthcare providers and patients in one connected experience.";
-const OG_DESCRIPTION =
-  "Connecting healthcare providers and patients through digital medical records, healthcare operations, appointments, and emergency care, all within a single connected healthcare ecosystem.";
+const googleSiteVerification =
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#1a6b64",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: TITLE, template: "%s | RivHeal" },
-  description: DESCRIPTION,
-  // "./" resolves to each page's own path
+  title: { default: HOME_TITLE, template: "%s | RivHeal" },
+  description: HOME_DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME }],
+  creator: SITE_NAME,
+  // Relative canonical resolves to each page's own HTTPS URL.
   alternates: { canonical: "./" },
-  authors: [{ name: "RivHeal" }],
-  creator: "RivHeal",
   openGraph: {
     type: "website",
     locale: "en_NG",
-    siteName: "RivHeal",
-    url: "./",
-    title: TITLE,
-    description: OG_DESCRIPTION,
-    images: [{ url: "/rivheal.png", alt: "RivHeal Healthcare Platform" }],
+    siteName: SITE_NAME,
+    url: SITE_URL,
+    title: HOME_TITLE,
+    description: HOME_OG_DESCRIPTION,
+    images: [{ ...OG_IMAGE }],
   },
-  // Title and description are taken from openGraph
   twitter: {
     card: "summary_large_image",
-    site: "@rivheal",
-    creator: "@rivheal",
-    images: ["/rivheal.png"],
+    title: HOME_TITLE,
+    description: HOME_OG_DESCRIPTION,
+    images: [OG_IMAGE.url],
   },
   robots: {
     index: true,
@@ -58,46 +70,34 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+  ...(googleSiteVerification
+    ? { verification: { google: googleSiteVerification } }
+    : {}),
   icons: {
     icon: "/rivheal.png",
     shortcut: "/rivheal.png",
     apple: "/rivheal.png",
   },
   manifest: "/site.webmanifest",
+  category: "health",
 };
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "RivHeal",
-  description: DESCRIPTION,
-  url: SITE_URL,
-  logo: `${SITE_URL}/rivheal.png`,
-  areaServed: { "@type": "Country", name: "Nigeria" },
-  contactPoint: {
-    "@type": "ContactPoint",
-    contactType: "customer support",
-    email: "info@rivheal.com",
-    availableLanguage: ["English", "Yoruba", "Hausa", "Igbo"],
-  },
-};
-
-const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const gaId = googleAnalyticsId();
+
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-      </head>
       <body
         className={`${inter.variable} ${outfit.variable} font-sans antialiased`}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationJsonLd()),
+          }}
+        />
         <ThemeProvider
           attribute="class"
           defaultTheme="light"
@@ -107,7 +107,7 @@ export default function RootLayout({
           {children}
           <Toaster richColors position="top-right" />
         </ThemeProvider>
-        {gaId && <GoogleAnalytics gaId={gaId} />}
+        {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
       </body>
     </html>
   );

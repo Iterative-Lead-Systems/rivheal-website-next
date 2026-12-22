@@ -8,7 +8,7 @@ const modules = [
   {
     title: "Patient Experience",
     description:
-      "Appointment management, real-time queue tracking, health guidance, and digital medical records — all in one app.",
+      "Patient management technology for appointments, live queues, health guidance, and digital medical records.",
     badge: "AI-Powered Insights",
     image: "/images/solutions/patient-experience.png",
     alt: "Patient using RivHeal mobile app to book an appointment",
@@ -19,7 +19,7 @@ const modules = [
   {
     title: "Hospital Admin",
     description:
-      "Operational dashboards, resource management, and analytics for healthcare facilities.",
+      "Healthcare provider technology for hospital operations, electronic medical records (EMR), and facility analytics.",
     badge: "Smart Analytics",
     image: "/images/solutions/hospital-admin.png",
     alt: "Hospital administrator reviewing RivHeal dashboard on a desktop",
@@ -97,8 +97,8 @@ export default function Modules() {
             Our Solutions
           </h2>
           <p className="text-muted-foreground text-lg max-w-xl mx-auto">
-            A complete ecosystem connecting patients with the care they need.
-            For patients, hospitals, and emergency services.
+            Healthcare infrastructure for patients, hospitals, and emergency
+            services, in one connected platform.
           </p>
         </motion.div>
 

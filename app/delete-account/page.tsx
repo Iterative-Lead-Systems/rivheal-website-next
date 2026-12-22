@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import AccountDeletionForm from "./AccountDeletionForm";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Request Account Deletion",
   description:
     "Request deletion of your RivHeal account and associated personal data.",
-};
+  path: "/delete-account",
+});
 
 export default function DeleteAccountPage() {
   return (

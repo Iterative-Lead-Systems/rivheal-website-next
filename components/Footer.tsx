@@ -28,8 +28,8 @@ export default function Footer() {
               />
             </Link>
             <p className="text-sm text-muted-foreground leading-relaxed max-w-xs">
-              The operating system for Nigerian healthcare — connecting
-              patients, hospitals, and practitioners on one platform.
+              Healthcare technology connecting patients, hospitals, and
+              practitioners across Nigeria.
             </p>
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
               <MapPin className="w-4 h-4 shrink-0 text-primary" />
